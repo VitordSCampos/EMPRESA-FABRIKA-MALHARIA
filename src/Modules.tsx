@@ -14,7 +14,8 @@ import { HistoricoPanel } from "./historico"
 import { usePermissoes } from "./permissoes"
 import Residuos from "./Residuos"
 import { useConfiguracaoGlobal } from "./configuracao-global"
-
+import PedidosPage from "./features/comercial/PedidosPage"
+import ApontamentoPage from "./features/producao/ApontamentoPage"
 type Navigate = (screen: string) => void
 
 const brl = (value: number) =>
