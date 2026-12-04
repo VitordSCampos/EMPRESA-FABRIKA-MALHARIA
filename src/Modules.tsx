@@ -16,6 +16,8 @@ import Residuos from "./Residuos"
 import { useConfiguracaoGlobal } from "./configuracao-global"
 import PedidosPage from "./features/comercial/PedidosPage"
 import ApontamentoPage from "./features/producao/ApontamentoPage"
+import OrdensDeProducaoPage from "./features/pcp/OrdensDeProducaoPage"
+
 type Navigate = (screen: string) => void
 
 const brl = (value: number) =>
@@ -1973,17 +1975,11 @@ export default function ModuleScreen({
     return <Inventory initialTab="Tecidos" onNavigate={onNavigate} />
   if (name.startsWith("Estoque · ")) return <Inventory initialTab={name.replace("Estoque · ", "")} onNavigate={onNavigate} />
   if (name === "Produtos") return <ProductsScreen createdProducts={createdProducts} onNavigate={onNavigate} />
-  if (name === "Produção · Pedidos" || name === "Sustentabilidade" || name === "Relatórios" || name === "Integrações" || name === "Apontamento" || name === "Máquinas" || name === "Sobras e lixo têxtil") return <div className="module-page"><div className="module-title"><div><span>FABRIKA</span><h1>{name === "Produção · Pedidos" ? "Ordens de produção" : name}</h1><p>Área reservada para a continuidade do desenvolvimento.</p></div></div><section className="data-card" style={{padding:24}}><h2>Nenhum dado disponível</h2><p>Este módulo ainda precisa ser conectado aos dados da operação.</p></section></div>
+  if (name === "Pedidos") return <PedidosPage />
+  if (name === "Produção · Pedidos") return <OrdensDeProducaoPage onNavigate={onNavigate} />
+  if (name === "Apontamento") return <ApontamentoPage onNavigate={onNavigate} />
+  if (name === "Sustentabilidade" || name === "Relatórios" || name === "Integrações" || name === "Máquinas" || name === "Sobras e lixo têxtil") return <div className="module-page"><div className="module-title"><div><span>FABRIKA</span><h1>{name}</h1><p>Área reservada para a continuidade do desenvolvimento.</p></div></div><section className="data-card" style={{padding:24}}><h2>Nenhum dado disponível</h2><p>Este módulo ainda precisa ser conectado aos dados da operação.</p></section></div>
   if (name === "Relatórios" || name === "Integrações")
     return <ReportsIntegrations name={name} />
-  if (name === "Produtos") {
-  return <ProductsScreen createdProducts={createdProducts} onNavigate={onNavigate} />
-}
-
-if (name === "Pedidos") return <PedidosPage />
-
-if (name === "Apontamento") {
-  return <ApontamentoPage onNavigate={onNavigate} />
-}
   return <GenericScreen name={name} onNavigate={onNavigate} />
 }
